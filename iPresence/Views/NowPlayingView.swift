@@ -99,22 +99,6 @@ struct NowPlayingView: View {
             }
 
             Spacer()
-
-            Text("ToS-Safe")
-                .font(.caption2.weight(.semibold))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(Color.green.opacity(0.15), in: Capsule())
-                .foregroundStyle(.green)
-
-            if keepAlive.isActive {
-                Label("BG", systemImage: "moon.zzz.fill")
-                    .font(.caption2.weight(.semibold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.accentColor.opacity(0.15), in: Capsule())
-                    .foregroundStyle(Color.accentColor)
-            }
         }
         .padding()
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -444,13 +428,17 @@ private struct LoopingVideoView: UIViewRepresentable {
             teardown()
             currentURL = url
 
-            let item = AVPlayerItem(url: url)
-            let queuePlayer = AVQueuePlayer(playerItem: item)
+            // AVPlayerLooper requires an EMPTY AVQueuePlayer — passing the item to both causes playback to stall.
+            let asset = AVURLAsset(url: url)
+            let templateItem = AVPlayerItem(asset: asset)
+            let queuePlayer = AVQueuePlayer()
             queuePlayer.isMuted = true
+            queuePlayer.allowsExternalPlayback = false
             queuePlayer.preventsDisplaySleepDuringVideoPlayback = false
-            queuePlayer.automaticallyWaitsToMinimizeStalling = true
+            queuePlayer.automaticallyWaitsToMinimizeStalling = false
 
-            looper = AVPlayerLooper(player: queuePlayer, templateItem: item)
+            let newLooper = AVPlayerLooper(player: queuePlayer, templateItem: templateItem)
+            looper = newLooper
             player = queuePlayer
             layer.player = queuePlayer
 

@@ -2,16 +2,19 @@ import AVFoundation
 import Foundation
 import Combine
 
-/// Plays a silent, zero-volume loop mixed with other audio (.mixWithOthers)
+/// Plays a tiny silent loop mixed with other audio (.mixWithOthers)
 /// so iOS keeps iPresence alive while Apple Music plays in the background
 /// — without requiring any paid entitlements.
+///
+/// Uses AVAudioPlayer (rather than a real-time AVAudioEngine render loop)
+/// matched to the active hardware sample rate so it avoids resampling
+/// glitches or audio crackling during Apple Music / Bluetooth playback.
 @MainActor
 final class KeepAliveService: ObservableObject {
     @Published private(set) var isActive = false
 
     private let audioQueue = DispatchQueue(label: "com.ipresence.keepalive.audio", qos: .utility)
-    private var engine: AVAudioEngine?
-    private var playerNode: AVAudioPlayerNode?
+    private var audioPlayer: AVAudioPlayer?
     private var interruptionObserver: NSObjectProtocol?
     private var isStarting = false
     private var generation = 0
@@ -32,53 +35,44 @@ final class KeepAliveService: ObservableObject {
                 )
                 try session.setActive(true)
 
-                let engine = AVAudioEngine()
-                let playerNode = AVAudioPlayerNode()
-                let sampleRate: Double = 44100
-                guard let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1),
-                      let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(sampleRate)) else {
+                // Match the current hardware sample rate (e.g. 48000 Hz on AirPods / modern iPhones)
+                // so iOS never has to perform continuous sample-rate conversion against Apple Music.
+                let hardwareRate = session.sampleRate > 0 ? session.sampleRate : 48_000
+                let wavData = Self.makeSilentWAV(sampleRate: Int(hardwareRate.rounded()), channels: 2, durationSeconds: 2)
+
+                let player = try AVAudioPlayer(data: wavData, fileTypeHint: AVFileType.wav.rawValue)
+                player.numberOfLoops = -1
+                player.volume = 0.0
+                player.prepareToPlay()
+                let started = player.play()
+
+                guard started else {
                     try? session.setActive(false, options: .notifyOthersOnDeactivation)
                     Task { @MainActor [weak self] in
                         guard let self, self.generation == expectedGeneration else { return }
                         self.isStarting = false
-                        Logger.shared.warn("KeepAlive", "Unable to create silent audio buffer")
+                        Logger.shared.warn("KeepAlive", "Silent audio player failed to start")
                     }
                     return
                 }
 
-                buffer.frameLength = AVAudioFrameCount(sampleRate)
-                if let channelData = buffer.floatChannelData?[0] {
-                    memset(channelData, 0, Int(buffer.frameLength) * MemoryLayout<Float>.size)
-                }
-
-                engine.attach(playerNode)
-                engine.connect(playerNode, to: engine.mainMixerNode, format: format)
-                engine.mainMixerNode.outputVolume = 0.0
-
-                try engine.start()
-                playerNode.scheduleBuffer(buffer, at: nil, options: [.loops])
-                playerNode.play()
-
                 Task { @MainActor [weak self] in
                     guard let self else {
-                        playerNode.stop()
-                        engine.stop()
+                        player.stop()
                         return
                     }
                     guard self.generation == expectedGeneration else {
                         self.audioQueue.async {
-                            playerNode.stop()
-                            engine.stop()
+                            player.stop()
                             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
                         }
                         return
                     }
-                    self.engine = engine
-                    self.playerNode = playerNode
+                    self.audioPlayer = player
                     self.isStarting = false
                     self.isActive = true
                     self.registerInterruptionObserver()
-                    Logger.shared.info("KeepAlive", "Background silent audio keep-alive started")
+                    Logger.shared.info("KeepAlive", "Background keep-alive started (\(Int(hardwareRate.rounded())) Hz silent loop)")
                 }
             } catch {
                 Task { @MainActor [weak self] in
@@ -100,15 +94,12 @@ final class KeepAliveService: ObservableObject {
             interruptionObserver = nil
         }
 
-        let currentPlayer = playerNode
-        let currentEngine = engine
-        playerNode = nil
-        engine = nil
+        let currentPlayer = audioPlayer
+        audioPlayer = nil
         isActive = false
 
         audioQueue.async {
             currentPlayer?.stop()
-            currentEngine?.stop()
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         }
         Logger.shared.info("KeepAlive", "Background keep-alive stopped")
@@ -132,12 +123,10 @@ final class KeepAliveService: ObservableObject {
                 Task { @MainActor [weak self] in
                     guard let self, self.isActive else { return }
                     let expectedGeneration = self.generation
-                    let engine = self.engine
-                    let playerNode = self.playerNode
+                    let player = self.audioPlayer
                     self.audioQueue.async { [weak self] in
                         try? AVAudioSession.sharedInstance().setActive(true)
-                        try? engine?.start()
-                        playerNode?.play()
+                        player?.play()
                         Task { @MainActor [weak self] in
                             guard let self, self.generation == expectedGeneration, self.isActive else { return }
                             Logger.shared.info("KeepAlive", "Resumed after audio interruption")
@@ -146,5 +135,49 @@ final class KeepAliveService: ObservableObject {
                 }
             }
         }
+    }
+
+    /// Generates a minimal, zeroed 16-bit PCM WAV buffer in memory.
+    nonisolated private static func makeSilentWAV(sampleRate: Int, channels: Int, durationSeconds: Int) -> Data {
+        let bitsPerSample = 16
+        let bytesPerSample = bitsPerSample / 8
+        let blockAlign = channels * bytesPerSample
+        let byteRate = sampleRate * blockAlign
+        let frameCount = sampleRate * durationSeconds
+        let dataSize = frameCount * blockAlign
+        let chunkSize = 36 + dataSize
+
+        var data = Data(capacity: 44 + dataSize)
+
+        func appendASCII(_ string: String) {
+            data.append(contentsOf: string.utf8)
+        }
+        func appendUInt32(_ value: UInt32) {
+            var le = value.littleEndian
+            withUnsafeBytes(of: &le) { data.append(contentsOf: $0) }
+        }
+        func appendUInt16(_ value: UInt16) {
+            var le = value.littleEndian
+            withUnsafeBytes(of: &le) { data.append(contentsOf: $0) }
+        }
+
+        appendASCII("RIFF")
+        appendUInt32(UInt32(chunkSize))
+        appendASCII("WAVE")
+
+        appendASCII("fmt ")
+        appendUInt32(16) // PCM chunk size
+        appendUInt16(1)  // Audio format: PCM
+        appendUInt16(UInt16(channels))
+        appendUInt32(UInt32(sampleRate))
+        appendUInt32(UInt32(byteRate))
+        appendUInt16(UInt16(blockAlign))
+        appendUInt16(UInt16(bitsPerSample))
+
+        appendASCII("data")
+        appendUInt32(UInt32(dataSize))
+        data.append(Data(count: dataSize)) // all zeros = silence
+
+        return data
     }
 }

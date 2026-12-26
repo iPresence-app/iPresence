@@ -50,7 +50,9 @@ final class RPCController: ObservableObject {
             self.flushScrobbleQueuesIfNeeded()
         }
 
-        musicMonitor.startMonitoring()
+        if musicMonitor.authorizationStatus == .authorized {
+            musicMonitor.startMonitoring()
+        }
         refreshNotificationPermissionStatus()
 
         if settings.autoConnect && hasRequiredCredentials {

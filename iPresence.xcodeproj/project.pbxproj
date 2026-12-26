@@ -21,6 +21,7 @@
 		7C5A6E48BD3B631A98C584C0 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1490A84AE7BA34E28410D3F0 /* Logger.swift */; };
 		80EB260BF12C81869D877106 /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E016E29F4D648C12EBF29071 /* NowPlayingView.swift */; };
 		86E2784836666F3A544B0296 /* SetupSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5554FA3761C72E9F4C2CD5CB /* SetupSheetView.swift */; };
+		AA33BB44CC55DD66EE77FF01 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA33BB44CC55DD66EE77FF02 /* OnboardingView.swift */; };
 		90E49D01D6E54C6C95177AE9 /* ListenBrainzService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4766B9B2F39CC1DA6D8CD176 /* ListenBrainzService.swift */; };
 		A201962480D113E3A0D6FC44 /* iPresenceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 656DF6CCEA17F2DC80FA6AE8 /* iPresenceApp.swift */; };
 		B2CFAD0E2642DE042C8ABCCC /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D975384FFEC9C75748291BA /* KeychainHelper.swift */; };
@@ -33,6 +34,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		AA22BB33CC44DD55EE66FF01 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Base.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
 		0B0A3197E02DA880475C6333 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E1F2A3B4C5D60718293A4B5E /* DiscordSocialSDKService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscordSocialSDKService.swift; sourceTree = "<group>"; };
 		AA11BB22CC33DD44EE55FF02 /* DiscordSDKBridge.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = DiscordSDKBridge.c; sourceTree = "<group>"; };
@@ -43,6 +45,7 @@
 		4766B9B2F39CC1DA6D8CD176 /* ListenBrainzService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenBrainzService.swift; sourceTree = "<group>"; };
 		4CAA658696E9132D0330E069 /* iPresence.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iPresence.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5554FA3761C72E9F4C2CD5CB /* SetupSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupSheetView.swift; sourceTree = "<group>"; };
+		AA33BB44CC55DD66EE77FF02 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		656DF6CCEA17F2DC80FA6AE8 /* iPresenceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPresenceApp.swift; sourceTree = "<group>"; };
 		66802457A18E15AEFF8154A7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		74E45430E22C94020BFA0135 /* KeepAliveService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAliveService.swift; sourceTree = "<group>"; };
@@ -130,6 +133,7 @@
 				81FDD716D3D9F6D82D921CDF /* ContentView.swift */,
 				7739CC7E14E730593615066F /* LogsView.swift */,
 				E016E29F4D648C12EBF29071 /* NowPlayingView.swift */,
+				AA33BB44CC55DD66EE77FF02 /* OnboardingView.swift */,
 				0B0A3197E02DA880475C6333 /* SettingsView.swift */,
 				5554FA3761C72E9F4C2CD5CB /* SetupSheetView.swift */,
 			);
@@ -249,6 +253,7 @@
 				C9654E8465205D88313C9311 /* MusicMonitor.swift in Sources */,
 				80EB260BF12C81869D877106 /* NowPlayingView.swift in Sources */,
 				566A2D1DA292F0107507D520 /* RPCController.swift in Sources */,
+				AA33BB44CC55DD66EE77FF01 /* OnboardingView.swift in Sources */,
 				172EA8D720316DE29D62000F /* SettingsView.swift in Sources */,
 				86E2784836666F3A544B0296 /* SetupSheetView.swift in Sources */,
 				F6868F4CA713B495B54FD05F /* TrackInfo.swift in Sources */,
@@ -326,6 +331,7 @@
 		};
 		7B48820C225401CB6DDD9E40 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA22BB33CC44DD55EE66FF01 /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = iPresence/iPresence.entitlements;
@@ -353,6 +359,7 @@
 		};
 		B2E502097C214DB666146213 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AA22BB33CC44DD55EE66FF01 /* Base.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = iPresence/iPresence.entitlements;

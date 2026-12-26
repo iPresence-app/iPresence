@@ -56,7 +56,7 @@
 4. Tap **Sign In with Discord** and approve the login.
 5. Play a song in **Apple Music** — your Discord status updates automatically!
 
-> Check the **Setup Guide & Tips** inside the app for easy extra tips like auto-opening iPresence with Apple Shortcuts, notifications, and scrobbling.
+> **After a reboot:** Just open **iPresence** once so it can start updating your Discord status again (iOS doesn't allow apps to launch automatically after a restart). Check **Setup Guide & Tips** in the app for notifications, background keep-alive, and free scrobbling.
 
 ---
 
