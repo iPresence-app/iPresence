@@ -84,4 +84,5 @@ Need help or have feedback? Message us on Discord:
 
 - **n0tishaan** — `@naashiishaan`
 - **CivilBreak63501** — `@civilbreak63501`
+
 Or use Issues in the repo!
