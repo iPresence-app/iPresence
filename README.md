@@ -5,7 +5,7 @@
 <h1 align="center">iPresence</h1>
 
 <p align="center">
-  Show your <img src="assets/images/apple-music-icon.png" alt="Apple Music" height="20" align="absmiddle"> music on <img src="assets/images/discord-icon.webp" alt="Discord" height="20" align="absmiddle"> from your iPhone &amp; iPad.
+  Bridging the gap between <img src="assets/images/apple-music-icon.png" alt="Apple Music" height="20" align="absmiddle"> and <img src="assets/images/discord-icon.webp" alt="Discord" height="20" align="absmiddle"> RPC on your iPhone &amp; iPad.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 
 ---
 
-**iPresence** shows what you're listening to on **Apple Music** right on your **Discord** profile. No complicated setup, no tokens, and nothing extra to create — just install the app, sign in with Discord, and press play.
+iPresence shows what you're listening to on Apple Music right on your Discord profile, just like Spotify. No complicated setup, and nothing extra to create. Just sideload the app, sign in with Discord, and press play.
 
 ---
 
@@ -26,21 +26,21 @@
 - **Easy Discord Sign-In** — Log in with your Discord account in one tap. Safe, official, and stored privately on your device.
 - **Live Song Updates** — Automatically updates your Discord status as your music changes.
 - **Album Cover Art** — Displays crisp album artwork on Discord, plus animated album covers inside iPresence when available.
-- **Works on iPhone & iPad** — Supports **iOS 15+** and **iPadOS 15+**, including landscape and Split View on iPad.
+- **Works on iPhone & iPad** — Supports iOS 15+ and iPadOS 15+, including landscape and Split View on iPad.
 - **Works in the Background** — Keeps your status updated even when your phone is locked, without interrupting your music.
 - **Auto-Connect & Reminders** — Connects automatically when opened, and can remind you if music is playing while you aren't connected yet.
-- **Optional Scrobbling** — Track your listening history with free **ListenBrainz** and **Libre.fm** support (plus **Last.fm**).
+- **Optional Scrobbling** — Track your listening history with free ListenBrainz** and Libre.fm support (plus Last.fm).
 - **Customizable Look** — Choose how your song title, artist, progress bar, and pause status appear, with a live preview card right in the app.
 
-> **Heads up:** Discord shows a small game controller icon next to apps like iPresence. Your status still shows as **Listening**, and Discord doesn't allow changing that icon.
+> **Heads up:** Discord shows a small game controller icon next to apps like iPresence. Your status still shows as Listening, and Discord doesn't allow changing that icon. You will also see this when linking your Discord in iPrescene
 
 ---
 
 ## Requirements
 
-- **iPhone or iPad** on **iOS 15 / iPadOS 15** or newer
-- **Apple Music**
-- A **Discord** account
+- **iPhone or iPad** on iOS 15 / iPadOS 15 or newer
+- **Apple Music** (not sure wether you need an active subscription or not as we have not tested. from my guess as n0tishaan, i would say so)
+- **Discord** account
 
 ---
 
@@ -52,11 +52,10 @@
    - [**AltStore**](https://altstore.io/)
    - [**Sideloadly**](https://sideloadly.io/)
    - [**LiveContainer**](https://github.com/LiveContainer/LiveContainer) / **TrollStore**
-3. Open **iPresence** and allow **Media Library** access when asked.
-4. Tap **Sign In with Discord** and approve the login.
+3. Open iPresence and follow the onboarding setup.
 5. Play a song in **Apple Music** — your Discord status updates automatically!
 
-> **After a reboot:** Just open **iPresence** once so it can start updating your Discord status again (iOS doesn't allow apps to launch automatically after a restart). Check **Setup Guide & Tips** in the app for notifications, background keep-alive, and free scrobbling.
+> Apple doesn't allow for sideloaded apps to startup after a reboot. Just make sure to open iPrescene after every reboot and you should be good. Check Setup Guide & Tips in the app for notifications, background keep-alive, and free scrobbling.
 
 ---
 
@@ -85,3 +84,4 @@ Need help or have feedback? Message us on Discord:
 
 - **n0tishaan** — `@naashiishaan`
 - **CivilBreak63501** — `@civilbreak63501`
+Or use Issues in the repo!
