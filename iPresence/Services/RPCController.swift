@@ -205,6 +205,7 @@ final class RPCController: ObservableObject {
                         artworkURL: nil,
                         presenceName: "Apple Music",
                         stateLine: "",
+                        statusDisplayType: self.settings.statusDisplayStyle.rawSDKValue,
                         showTimestamps: self.settings.showTimestamps,
                         clearWhenPaused: self.settings.clearWhenPaused
                     )
@@ -244,6 +245,7 @@ final class RPCController: ObservableObject {
                 artworkURL: self.settings.showAlbumArtwork ? artURL : nil,
                 presenceName: self.settings.resolvedPresenceName(for: track),
                 stateLine: self.settings.resolvedState(for: track),
+                statusDisplayType: self.settings.statusDisplayStyle.rawSDKValue,
                 showTimestamps: self.settings.showTimestamps,
                 clearWhenPaused: self.settings.clearWhenPaused
             )

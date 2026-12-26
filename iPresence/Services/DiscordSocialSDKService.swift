@@ -214,6 +214,7 @@ final class DiscordSocialSDKService: NSObject, ObservableObject, ASWebAuthentica
         artworkURL: URL?,
         presenceName: String,
         stateLine: String,
+        statusDisplayType: Int32 = 0,
         showTimestamps: Bool,
         clearWhenPaused: Bool
     ) {
@@ -240,6 +241,7 @@ final class DiscordSocialSDKService: NSObject, ObservableObject, ASWebAuthentica
                                 namePtr,
                                 titlePtr,
                                 statePtr,
+                                Int32(statusDisplayType),
                                 imgPtr,
                                 textPtr,
                                 startMs,
@@ -250,7 +252,7 @@ final class DiscordSocialSDKService: NSObject, ObservableObject, ASWebAuthentica
                 }
             }
         }
-        Logger.shared.info("Discord", "Updated: \(track.title) — \(stateLine)")
+        Logger.shared.info("Discord", "Updated: \(track.title) — \(stateLine) (header: \(presenceName), statusType: \(statusDisplayType))")
     }
 
     func refreshUserInfoIfNeeded() {

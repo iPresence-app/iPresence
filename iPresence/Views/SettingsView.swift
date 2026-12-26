@@ -115,8 +115,8 @@ struct SettingsView: View {
                     Text("Uses Discord's official sign-in (OAuth2). No tokens, no setup required, and stored safely in your device's Keychain.")
                 }
 
-                Section("Presence Format") {
-                    Picker("Header Name", selection: $settings.presenceNameStyle) {
+                Section {
+                    Picker("Header & Card Name", selection: $settings.presenceNameStyle) {
                         ForEach(PresenceNameStyle.allCases) { style in
                             Text(style.rawValue).tag(style)
                         }
@@ -124,6 +124,12 @@ struct SettingsView: View {
 
                     if settings.presenceNameStyle == .custom {
                         TextField("Custom Header Name", text: $settings.customPresenceName)
+                    }
+
+                    Picker("Member List Status", selection: $settings.statusDisplayStyle) {
+                        ForEach(StatusDisplayStyle.allCases) { style in
+                            Text(style.rawValue).tag(style)
+                        }
                     }
 
                     Picker("Subtitle Format", selection: $settings.stateFormatStyle) {
@@ -137,8 +143,14 @@ struct SettingsView: View {
                     Toggle("Animated Album Art (In-App)", isOn: $settings.showAnimatedArtwork)
                         .disabled(!settings.showAlbumArtwork)
                     Toggle("Clear When Paused", isOn: $settings.clearWhenPaused)
+                } header: {
+                    Text("Presence Format")
+                } footer: {
+                    Text("Header & Card Name sets both \"Listening to …\" on your profile and the label on the Messages card. Member List Status sets the 🎵 line under your name in servers and DMs.")
                 }
                 .onChange(of: settings.presenceNameStyle) { _ in controller.pushCurrentPresence() }
+                .onChange(of: settings.customPresenceName) { _ in controller.pushCurrentPresence() }
+                .onChange(of: settings.statusDisplayStyle) { _ in controller.pushCurrentPresence() }
                 .onChange(of: settings.stateFormatStyle) { _ in controller.pushCurrentPresence() }
                 .onChange(of: settings.showTimestamps) { _ in controller.pushCurrentPresence() }
                 .onChange(of: settings.showAlbumArtwork) { _ in controller.pushCurrentPresence() }

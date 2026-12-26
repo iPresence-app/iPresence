@@ -93,6 +93,7 @@ void ipr_discord_update_presence(
     const char* name,
     const char* title,
     const char* state,
+    int status_display_type,
     const char* large_image_url,
     const char* large_text,
     uint64_t start_ms,
@@ -108,7 +109,13 @@ void ipr_discord_update_presence(
     // Listening activity type (2) so Discord renders "Listening to ..."
     Discord_Activity_SetType(&activity, Discord_ActivityTypes_Listening);
 
-    Discord_StatusDisplayTypes displayType = Discord_StatusDisplayTypes_Details;
+    // 0 = Name (Header / Artist Name), 1 = State (Subtitle), 2 = Details (Song Title)
+    Discord_StatusDisplayTypes displayType = Discord_StatusDisplayTypes_Name;
+    if (status_display_type == (int)Discord_StatusDisplayTypes_State) {
+        displayType = Discord_StatusDisplayTypes_State;
+    } else if (status_display_type == (int)Discord_StatusDisplayTypes_Details) {
+        displayType = Discord_StatusDisplayTypes_Details;
+    }
     Discord_Activity_SetStatusDisplayType(&activity, &displayType);
 
     const char* resolvedName = (name && strlen(name) > 0) ? name : "Apple Music";

@@ -2,12 +2,30 @@ import Foundation
 import Combine
 
 enum PresenceNameStyle: String, CaseIterable, Identifiable {
-    case appleMusic = "Apple Music"
-    case trackTitle = "Track Title"
     case artistName = "Artist Name"
+    case trackTitle = "Track Title"
+    case appleMusic = "Apple Music"
     case custom = "Custom"
 
     var id: String { rawValue }
+}
+
+enum StatusDisplayStyle: String, CaseIterable, Identifiable {
+    case name = "Header / Artist Name"
+    case state = "Subtitle"
+    case details = "Song Title"
+
+    var id: String { rawValue }
+
+    /// Matches Discord_StatusDisplayTypes in cdiscord.h:
+    /// 0 = Name, 1 = State, 2 = Details.
+    var rawSDKValue: Int32 {
+        switch self {
+        case .name: return 0
+        case .state: return 1
+        case .details: return 2
+        }
+    }
 }
 
 enum StateFormatStyle: String, CaseIterable, Identifiable {
@@ -25,7 +43,9 @@ final class AppSettings: ObservableObject {
     private enum Keys {
         static let presenceNameStyle = "presenceNameStyle"
         static let customPresenceName = "customPresenceName"
+        static let statusDisplayStyle = "statusDisplayStyle"
         static let stateFormatStyle = "stateFormatStyle"
+        static let didMigrateArtistDefaultV111 = "didMigrateArtistDefault_v1_1_1"
         static let clearWhenPaused = "clearWhenPaused"
         static let showAlbumArtwork = "showAlbumArtwork"
         static let showAnimatedArtwork = "showAnimatedArtwork"
@@ -46,6 +66,10 @@ final class AppSettings: ObservableObject {
 
     @Published var customPresenceName: String {
         didSet { defaults.set(customPresenceName, forKey: Keys.customPresenceName) }
+    }
+
+    @Published var statusDisplayStyle: StatusDisplayStyle {
+        didSet { defaults.set(statusDisplayStyle.rawValue, forKey: Keys.statusDisplayStyle) }
     }
 
     @Published var stateFormatStyle: StateFormatStyle {
@@ -101,8 +125,21 @@ final class AppSettings: ObservableObject {
     }
 
     init() {
-        self.presenceNameStyle = PresenceNameStyle(rawValue: defaults.string(forKey: Keys.presenceNameStyle) ?? "") ?? .appleMusic
+        var initialNameStyle = PresenceNameStyle(rawValue: defaults.string(forKey: Keys.presenceNameStyle) ?? "") ?? .artistName
+        var initialStatusDisplay = StatusDisplayStyle(rawValue: defaults.string(forKey: Keys.statusDisplayStyle) ?? "") ?? .name
+
+        // One-time migration so existing installs switch from the old hardcoded Song Title / Apple Music defaults to Artist Name.
+        if !defaults.bool(forKey: Keys.didMigrateArtistDefaultV111) {
+            initialNameStyle = .artistName
+            initialStatusDisplay = .name
+            defaults.set(initialNameStyle.rawValue, forKey: Keys.presenceNameStyle)
+            defaults.set(initialStatusDisplay.rawValue, forKey: Keys.statusDisplayStyle)
+            defaults.set(true, forKey: Keys.didMigrateArtistDefaultV111)
+        }
+
+        self.presenceNameStyle = initialNameStyle
         self.customPresenceName = defaults.string(forKey: Keys.customPresenceName) ?? "Apple Music"
+        self.statusDisplayStyle = initialStatusDisplay
         self.stateFormatStyle = StateFormatStyle(rawValue: defaults.string(forKey: Keys.stateFormatStyle) ?? "") ?? .artistAndAlbum
         self.clearWhenPaused = defaults.object(forKey: Keys.clearWhenPaused) as? Bool ?? true
         self.showAlbumArtwork = defaults.object(forKey: Keys.showAlbumArtwork) as? Bool ?? true
@@ -141,6 +178,17 @@ final class AppSettings: ObservableObject {
         case .custom:
             let trimmed = customPresenceName.trimmingCharacters(in: .whitespacesAndNewlines)
             return trimmed.isEmpty ? "Apple Music" : trimmed
+        }
+    }
+
+    func resolvedStatusDisplayText(for track: TrackInfo) -> String {
+        switch statusDisplayStyle {
+        case .name:
+            return resolvedPresenceName(for: track)
+        case .state:
+            return resolvedState(for: track)
+        case .details:
+            return track.title.isEmpty ? resolvedPresenceName(for: track) : track.title
         }
     }
 

@@ -198,6 +198,24 @@ struct NowPlayingView: View {
                     ),
                     in: RoundedRectangle(cornerRadius: 14, style: .continuous)
                 )
+
+                HStack(spacing: 6) {
+                    Text("MEMBER LIST")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    HStack(spacing: 5) {
+                        Image(systemName: "music.note")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(.green)
+                        Text(settings.resolvedStatusDisplayText(for: track))
+                            .font(.caption.weight(.medium))
+                            .lineLimit(1)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(Color(.tertiarySystemGroupedBackground), in: Capsule())
+                }
             } else {
                 VStack(spacing: 10) {
                     Image(systemName: "music.note")

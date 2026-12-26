@@ -31,6 +31,7 @@ void ipr_discord_update_presence(
     const char* name,
     const char* title,
     const char* state,
+    int status_display_type,
     const char* large_image_url,
     const char* large_text,
     uint64_t start_ms,
