@@ -29,6 +29,7 @@
 		C4A8FDCA862DD5B2BE57AB10 /* LastFMService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBBF884263DAD9AAD6897082 /* LastFMService.swift */; };
 		C9654E8465205D88313C9311 /* MusicMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FDE1DC86FEADF723C44949E /* MusicMonitor.swift */; };
 		CA3C717375237178D76BD946 /* KeepAliveService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E45430E22C94020BFA0135 /* KeepAliveService.swift */; };
+		AA44BB55CC66DD77EE88FF01 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA44BB55CC66DD77EE88FF02 /* UpdateChecker.swift */; };
 		E3D9B58EA1F3FF1E3473E929 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A8EF82964D3AC289D88A3EB1 /* LaunchScreen.storyboard */; };
 		F6868F4CA713B495B54FD05F /* TrackInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9458D4A93CBF5430FF68C373 /* TrackInfo.swift */; };
 /* End PBXBuildFile section */
@@ -49,6 +50,7 @@
 		656DF6CCEA17F2DC80FA6AE8 /* iPresenceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPresenceApp.swift; sourceTree = "<group>"; };
 		66802457A18E15AEFF8154A7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		74E45430E22C94020BFA0135 /* KeepAliveService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAliveService.swift; sourceTree = "<group>"; };
+		AA44BB55CC66DD77EE88FF02 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		7739CC7E14E730593615066F /* LogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogsView.swift; sourceTree = "<group>"; };
 		7FDE1DC86FEADF723C44949E /* MusicMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicMonitor.swift; sourceTree = "<group>"; };
 		81FDD716D3D9F6D82D921CDF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -117,6 +119,7 @@
 				AA11BB22CC33DD44EE55FF02 /* DiscordSDKBridge.c */,
 				AA11BB22CC33DD44EE55FF03 /* DiscordSDKBridge.h */,
 				74E45430E22C94020BFA0135 /* KeepAliveService.swift */,
+				AA44BB55CC66DD77EE88FF02 /* UpdateChecker.swift */,
 				9D975384FFEC9C75748291BA /* KeychainHelper.swift */,
 				BBBF884263DAD9AAD6897082 /* LastFMService.swift */,
 				4766B9B2F39CC1DA6D8CD176 /* ListenBrainzService.swift */,
@@ -244,6 +247,7 @@
 				F1A2B3C4D5E60718293A4B5D /* DiscordSocialSDKService.swift in Sources */,
 				AA11BB22CC33DD44EE55FF01 /* DiscordSDKBridge.c in Sources */,
 				CA3C717375237178D76BD946 /* KeepAliveService.swift in Sources */,
+				AA44BB55CC66DD77EE88FF01 /* UpdateChecker.swift in Sources */,
 				B2CFAD0E2642DE042C8ABCCC /* KeychainHelper.swift in Sources */,
 				C4A8FDCA862DD5B2BE57AB10 /* LastFMService.swift in Sources */,
 				90E49D01D6E54C6C95177AE9 /* ListenBrainzService.swift in Sources */,
@@ -300,7 +304,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = en;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -315,7 +319,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -421,7 +425,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = en;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -442,7 +446,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

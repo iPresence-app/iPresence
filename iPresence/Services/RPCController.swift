@@ -10,6 +10,7 @@ final class RPCController: ObservableObject {
     let keepAlive = KeepAliveService()
     let lastFM = LastFMService()
     let listenBrainz = ListenBrainzService()
+    let updateChecker = UpdateChecker()
     private let artworkService = ArtworkService()
 
     var hasRequiredCredentials: Bool {
@@ -168,8 +169,15 @@ final class RPCController: ObservableObject {
     }
 
     func handleSceneBecameActive() {
-        musicMonitor.refreshNowPlaying(notify: true)
+        if musicMonitor.authorizationStatus == .authorized {
+            musicMonitor.refreshNowPlaying(notify: true)
+        }
         flushScrobbleQueuesIfNeeded()
+        if settings.hasCompletedOnboarding {
+            Task {
+                await updateChecker.checkForUpdates(manual: false)
+            }
+        }
     }
 
     func pushCurrentPresence() {

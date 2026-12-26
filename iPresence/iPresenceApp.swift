@@ -15,6 +15,7 @@ struct iPresenceApp: App {
                 .environmentObject(controller.keepAlive)
                 .environmentObject(controller.lastFM)
                 .environmentObject(controller.listenBrainz)
+                .environmentObject(controller.updateChecker)
                 .onChange(of: scenePhase) { newPhase in
                     if newPhase == .active {
                         controller.handleSceneBecameActive()

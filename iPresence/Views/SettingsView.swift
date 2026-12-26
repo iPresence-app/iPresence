@@ -7,6 +7,7 @@ struct SettingsView: View {
     @EnvironmentObject private var socialSDK: DiscordSocialSDKService
     @EnvironmentObject private var lastFM: LastFMService
     @EnvironmentObject private var listenBrainz: ListenBrainzService
+    @EnvironmentObject private var updateChecker: UpdateChecker
     @Environment(\.openURL) private var openURL
     let onOpenSetup: () -> Void
 
@@ -224,6 +225,40 @@ struct SettingsView: View {
                 // MARK: - About & Device Info
                 Section {
                     KeyValueRow(label: "Version", value: appVersionDisplay)
+                    if let update = updateChecker.availableUpdate {
+                        Button {
+                            openURL(update.releaseURL)
+                        } label: {
+                            HStack {
+                                Label("Update Available (v\(update.version))", systemImage: "arrow.down.circle.fill")
+                                    .foregroundStyle(.blue)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    } else {
+                        Button {
+                            Task {
+                                await updateChecker.checkForUpdates(manual: true)
+                            }
+                        } label: {
+                            HStack {
+                                Label("Check for Updates", systemImage: "arrow.triangle.2.circlepath")
+                                Spacer()
+                                if updateChecker.isChecking {
+                                    ProgressView()
+                                }
+                            }
+                        }
+                        .disabled(updateChecker.isChecking)
+                    }
+                    if let message = updateChecker.statusMessage, updateChecker.availableUpdate == nil {
+                        Text(message)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                     KeyValueRow(label: "Device", value: deviceModelDisplay)
                     KeyValueRow(label: "System", value: systemVersionDisplay)
                 } header: {

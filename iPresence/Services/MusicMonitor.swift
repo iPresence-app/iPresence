@@ -99,6 +99,7 @@ final class MusicMonitor: ObservableObject {
     }
 
     func refreshNowPlaying(notify: Bool) {
+        guard authorizationStatus == .authorized else { return }
         guard let item = player.nowPlayingItem else {
             if currentTrack != nil {
                 currentTrack = nil
