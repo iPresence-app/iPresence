@@ -1,0 +1,6 @@
+// Optional local secrets are included from Secrets.xcconfig (gitignored).
+// Keep defaults empty so builds without Secrets.xcconfig still compile cleanly.
+LASTFM_API_KEY =
+LASTFM_SHARED_SECRET =
+
+#include? "Secrets.xcconfig"

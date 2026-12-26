@@ -1,6 +1,8 @@
+import AuthenticationServices
+import Combine
 import CryptoKit
 import Foundation
-import Combine
+import UIKit
 
 enum ScrobbleEndpoint: String, CaseIterable, Identifiable, Sendable {
     case lastFM = "Last.fm"
@@ -32,7 +34,26 @@ struct PendingScrobble: Sendable, Codable {
 }
 
 @MainActor
-final class LastFMService: ObservableObject {
+final class LastFMService: NSObject, ObservableObject, ASWebAuthenticationPresentationContextProviding {
+    private static let callbackScheme = "ipresence"
+    private static let callbackURLString = "ipresence://lastfm/callback"
+
+    private static let builtInAPIKey: String = {
+        let raw = (Bundle.main.object(forInfoDictionaryKey: "LASTFM_API_KEY") as? String ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return raw.hasPrefix("$(") ? "" : raw
+    }()
+
+    private static let builtInSharedSecret: String = {
+        let raw = (Bundle.main.object(forInfoDictionaryKey: "LASTFM_SHARED_SECRET") as? String ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return raw.hasPrefix("$(") ? "" : raw
+    }()
+
+    var hasBuiltInLastFMCredentials: Bool {
+        !Self.builtInAPIKey.isEmpty && !Self.builtInSharedSecret.isEmpty
+    }
+
     @Published private(set) var isSignedIn = false
     @Published private(set) var username: String = ""
     @Published private(set) var isAuthenticating = false
@@ -42,7 +63,12 @@ final class LastFMService: ObservableObject {
     @Published private(set) var lastScrobbledTrackTitle: String?
     @Published private(set) var pendingWebAuthToken: String?
     @Published var activeEndpoint: ScrobbleEndpoint = .lastFM {
-        didSet { UserDefaults.standard.set(activeEndpoint.rawValue, forKey: endpointDefaultsKey) }
+        didSet {
+            UserDefaults.standard.set(activeEndpoint.rawValue, forKey: endpointDefaultsKey)
+            if !isSignedIn {
+                syncEffectiveCredentials()
+            }
+        }
     }
 
     private let queueDefaultsKey = "lastfm_pending_scrobbles_v1"
@@ -51,6 +77,7 @@ final class LastFMService: ObservableObject {
     private var apiKey: String = ""
     private var sharedSecret: String = ""
     private var sessionKey: String = ""
+    private var authSession: ASWebAuthenticationSession?
 
     // Track state for accurate scrobble timing (50% or 4 min, whichever is shorter, min 30s track)
     private var activePersistentID: UInt64?
@@ -85,18 +112,34 @@ final class LastFMService: ObservableObject {
         let message: String?
     }
 
-    init() {
-        apiKey = KeychainHelper.loadString(account: KeychainHelper.lastFMAPIKeyAccount) ?? ""
-        sharedSecret = KeychainHelper.loadString(account: KeychainHelper.lastFMSecretAccount) ?? ""
-        sessionKey = KeychainHelper.loadString(account: KeychainHelper.lastFMSessionKeyAccount) ?? ""
-        isSignedIn = !apiKey.isEmpty && !sharedSecret.isEmpty && !sessionKey.isEmpty
+    override init() {
+        super.init()
 
         if let savedEndpoint = UserDefaults.standard.string(forKey: endpointDefaultsKey),
            let parsed = ScrobbleEndpoint(rawValue: savedEndpoint) {
             activeEndpoint = parsed
         }
 
+        sessionKey = KeychainHelper.loadString(account: KeychainHelper.lastFMSessionKeyAccount) ?? ""
+        syncEffectiveCredentials()
+        isSignedIn = !apiKey.isEmpty && !sharedSecret.isEmpty && !sessionKey.isEmpty
         loadPendingQueue()
+    }
+
+    private func syncEffectiveCredentials() {
+        let storedKey = KeychainHelper.loadString(account: KeychainHelper.lastFMAPIKeyAccount) ?? ""
+        let storedSecret = KeychainHelper.loadString(account: KeychainHelper.lastFMSecretAccount) ?? ""
+
+        if !storedKey.isEmpty && !storedSecret.isEmpty {
+            apiKey = storedKey
+            sharedSecret = storedSecret
+        } else if activeEndpoint == .lastFM && hasBuiltInLastFMCredentials {
+            apiKey = Self.builtInAPIKey
+            sharedSecret = Self.builtInSharedSecret
+        } else {
+            apiKey = ""
+            sharedSecret = ""
+        }
     }
 
     func restoreUsername(_ savedUsername: String) {
@@ -105,7 +148,150 @@ final class LastFMService: ObservableObject {
         }
     }
 
-    // MARK: - Web Auth (Recommended — no password needed)
+    // MARK: - ASWebAuthenticationPresentationContextProviding
+
+    nonisolated func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        MainActor.assumeIsolated {
+            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            let window = scenes.flatMap(\.windows).first(where: \.isKeyWindow) ?? scenes.first?.windows.first
+            return window ?? ASPresentationAnchor()
+        }
+    }
+
+    // MARK: - One-Tap Built-In Last.fm Sign-In (just like Discord)
+
+    func signInWithBuiltInLastFM() async -> Bool {
+        guard hasBuiltInLastFMCredentials else {
+            lastError = "Built-in Last.fm credentials are not configured in this build."
+            return false
+        }
+
+        activeEndpoint = .lastFM
+        isAuthenticating = true
+        lastError = nil
+        defer {
+            isAuthenticating = false
+            authSession = nil
+        }
+
+        let key = Self.builtInAPIKey
+        let secret = Self.builtInSharedSecret
+
+        // Step 1: Request a temporary auth token from Last.fm
+        let tokenParams: [String: String] = [
+            "method": "auth.getToken",
+            "api_key": key
+        ]
+
+        guard let tokenData = await sendSignedPost(params: tokenParams, sharedSecret: secret) else {
+            return false
+        }
+
+        let initialToken: String
+        do {
+            let decoded = try JSONDecoder().decode(TokenResponse.self, from: tokenData)
+            guard let token = decoded.token, !token.isEmpty else {
+                lastError = decoded.message ?? "Could not start Last.fm sign-in (code \(decoded.error ?? -1))."
+                return false
+            }
+            initialToken = token
+        } catch {
+            lastError = "Unexpected response from Last.fm."
+            return false
+        }
+
+        // Step 2: Open in-app Last.fm approval sheet.
+        // Last.fm may redirect via cb=ipresence:// OR show "You have authenticated" without redirecting.
+        var components = URLComponents(string: ScrobbleEndpoint.lastFM.webAuthBaseURL)
+        components?.queryItems = [
+            URLQueryItem(name: "api_key", value: key),
+            URLQueryItem(name: "token", value: initialToken),
+            URLQueryItem(name: "cb", value: Self.callbackURLString)
+        ]
+
+        guard let authURL = components?.url else {
+            lastError = "Could not open Last.fm sign-in right now."
+            return false
+        }
+
+        let callbackResult: (url: URL?, wasCanceled: Bool) = await withCheckedContinuation { continuation in
+            let session = ASWebAuthenticationSession(
+                url: authURL,
+                callbackURLScheme: Self.callbackScheme
+            ) { url, error in
+                if let error {
+                    let nsError = error as NSError
+                    let canceled = (nsError.code == ASWebAuthenticationSessionError.canceledLogin.rawValue)
+                    if !canceled {
+                        Task { @MainActor in
+                            self.lastError = error.localizedDescription
+                        }
+                    }
+                    continuation.resume(returning: (nil, canceled))
+                    return
+                }
+                continuation.resume(returning: (url, false))
+            }
+            session.presentationContextProvider = self
+            session.prefersEphemeralWebBrowserSession = false
+            self.authSession = session
+            session.start()
+        }
+
+        // Always exchange the token with Last.fm even if the user closed the sheet manually
+        // after seeing "You have authenticated" (common when custom-scheme redirects are skipped).
+        let returnedToken = callbackResult.url.flatMap {
+            URLComponents(url: $0, resolvingAgainstBaseURL: false)?
+                .queryItems?
+                .first(where: { $0.name == "token" })?
+                .value
+        } ?? initialToken
+
+        // Step 3: Exchange approved token for a permanent personal session key
+        let sessionParams: [String: String] = [
+            "method": "auth.getSession",
+            "api_key": key,
+            "token": returnedToken
+        ]
+
+        guard let sessionData = await sendSignedPost(params: sessionParams, sharedSecret: secret) else {
+            return false
+        }
+
+        do {
+            let decoded = try JSONDecoder().decode(SessionResponse.self, from: sessionData)
+            if let session = decoded.session {
+                KeychainHelper.deleteString(account: KeychainHelper.lastFMAPIKeyAccount)
+                KeychainHelper.deleteString(account: KeychainHelper.lastFMSecretAccount)
+                KeychainHelper.saveString(session.key, account: KeychainHelper.lastFMSessionKeyAccount)
+
+                apiKey = key
+                sharedSecret = secret
+                sessionKey = session.key
+                username = session.name
+                isSignedIn = true
+                pendingWebAuthToken = nil
+                lastError = nil
+                Logger.shared.success("Last.fm", "Signed in as @\(session.name)")
+                return true
+            } else {
+                if callbackResult.wasCanceled && decoded.error == 14 {
+                    // User closed the sheet before tapping Allow on Last.fm
+                    lastError = nil
+                } else {
+                    lastError = decoded.message ?? "Could not finish Last.fm sign-in."
+                    Logger.shared.warn("Last.fm", lastError ?? "auth.getSession failed")
+                }
+                return false
+            }
+        } catch {
+            lastError = "Unexpected response from Last.fm."
+            Logger.shared.error("Last.fm", "auth.getSession decode failed: \(error.localizedDescription)")
+            return false
+        }
+    }
+
+    // MARK: - Manual Web Auth (for Libre.fm or custom API keys)
 
     func beginWebAuth(apiKey rawKey: String, sharedSecret rawSecret: String) async -> URL? {
         let key = rawKey.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -274,6 +460,7 @@ final class LastFMService: ObservableObject {
         resetActiveTrack()
         pendingQueue.removeAll()
         savePendingQueue()
+        syncEffectiveCredentials()
         Logger.shared.info("Last.fm", "Signed out")
     }
 
@@ -369,7 +556,7 @@ final class LastFMService: ObservableObject {
         guard let data = UserDefaults.standard.data(forKey: queueDefaultsKey),
               let decoded = try? JSONDecoder().decode([PendingScrobble].self, from: data) else {
             pendingQueue = []
-            pendingQueueCount = 0;
+            pendingQueueCount = 0
             return
         }
         pendingQueue = decoded

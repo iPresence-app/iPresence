@@ -7,6 +7,7 @@ struct SettingsView: View {
     @EnvironmentObject private var socialSDK: DiscordSocialSDKService
     @EnvironmentObject private var lastFM: LastFMService
     @EnvironmentObject private var listenBrainz: ListenBrainzService
+    @Environment(\.openURL) private var openURL
     let onOpenSetup: () -> Void
 
     private var appVersionDisplay: String {
@@ -98,6 +99,14 @@ struct SettingsView: View {
                         onOpenSetup()
                     } label: {
                         Label("Setup Guide & Tips", systemImage: "info.circle")
+                    }
+
+                    Button {
+                        withAnimation(.spring(response: 0.45, dampingFraction: 0.88)) {
+                            settings.hasCompletedOnboarding = false
+                        }
+                    } label: {
+                        Label("Redo Onboarding", systemImage: "arrow.counterclockwise.circle")
                     }
                 } header: {
                     Text("Discord Account")
@@ -209,14 +218,59 @@ struct SettingsView: View {
                 } header: {
                     Text("Scrobbling")
                 } footer: {
-                    Text("Keep track of every song you play with free ListenBrainz, Libre.fm, or Last.fm scrobbling.")
+                    Text("Sign in with your free Last.fm account in one tap, or connect ListenBrainz / Libre.fm.")
                 }
 
                 // MARK: - About & Device Info
-                Section("About") {
+                Section {
                     KeyValueRow(label: "Version", value: appVersionDisplay)
                     KeyValueRow(label: "Device", value: deviceModelDisplay)
                     KeyValueRow(label: "System", value: systemVersionDisplay)
+                } header: {
+                    Text("About")
+                } footer: {
+                    VStack(spacing: 10) {
+                        Text("Made by")
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(.secondary)
+
+                        HStack(spacing: 14) {
+                            Button {
+                                if let url = URL(string: "https://github.com/n0tishaan") {
+                                    openURL(url)
+                                }
+                            } label: {
+                                Image("AvatarIshaan")
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 40, height: 40)
+                                    .clipShape(Circle())
+                                    .overlay(Circle().stroke(Color(uiColor: .separator).opacity(0.35), lineWidth: 1))
+                                    .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("n0tishaan on GitHub")
+
+                            Button {
+                                if let url = URL(string: "https://github.com/CivilBreak63501") {
+                                    openURL(url)
+                                }
+                            } label: {
+                                Image("AvatarCivilBreak")
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 40, height: 40)
+                                    .clipShape(Circle())
+                                    .overlay(Circle().stroke(Color(uiColor: .separator).opacity(0.35), lineWidth: 1))
+                                    .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("CivilBreak63501 on GitHub")
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 16)
+                    .padding(.bottom, 8)
                 }
             }
             .navigationTitle("Settings")
@@ -328,6 +382,34 @@ private struct LastFMSettingsView: View {
                         lastFM.signOut()
                         settings.lastFMUsername = ""
                     }
+                } else if lastFM.activeEndpoint == .lastFM && lastFM.hasBuiltInLastFMCredentials {
+                    Button {
+                        Task {
+                            let ok = await lastFM.signInWithBuiltInLastFM()
+                            if ok {
+                                settings.lastFMUsername = lastFM.username
+                                settings.lastFMEnabled = true
+                            }
+                        }
+                    } label: {
+                        HStack {
+                            if lastFM.isAuthenticating {
+                                ProgressView()
+                                    .padding(.trailing, 4)
+                                Text("Signing in…")
+                            } else {
+                                Label("Sign In with Last.fm", systemImage: "person.badge.key.fill")
+                                    .font(.body.weight(.semibold))
+                            }
+                        }
+                    }
+                    .disabled(lastFM.isAuthenticating)
+
+                    if let error = lastFM.lastError {
+                        Text(error)
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                    }
                 } else {
                     TextField("API Key", text: $lastFMAPIKey)
                         .textInputAutocapitalization(.never)
@@ -405,7 +487,11 @@ private struct LastFMSettingsView: View {
                     }
                 }
             } footer: {
-                Text("Libre.fm is always free. On Last.fm, free accounts can scrobble with existing API keys using Web Auth (no password needed).")
+                if lastFM.activeEndpoint == .lastFM && lastFM.hasBuiltInLastFMCredentials {
+                    Text("Sign in once with your free Last.fm account to enable live Now Playing updates and automatic scrobbling. No API key needed.")
+                } else {
+                    Text("Libre.fm is always free. On Last.fm, free accounts can scrobble using Web Auth (no password needed).")
+                }
             }
         }
         .navigationTitle("Last.fm / Libre.fm")

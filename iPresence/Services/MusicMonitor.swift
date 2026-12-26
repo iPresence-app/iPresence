@@ -13,7 +13,8 @@ final class MusicMonitor: ObservableObject {
     var onTrackUpdate: ((TrackInfo?) -> Void)?
     var onTick: ((TrackInfo?) -> Void)?
 
-    private let player = MPMusicPlayerController.systemMusicPlayer
+    // Lazy so iOS never triggers the Apple Music permission prompt before the user taps Allow.
+    private lazy var player = MPMusicPlayerController.systemMusicPlayer
     private var pollTimer: Timer?
     private var observersRegistered = false
     private var lastArtworkPersistentID: UInt64?
@@ -28,7 +29,7 @@ final class MusicMonitor: ObservableObject {
         let granted = (status == .authorized)
         if granted {
             Logger.shared.success("Music", "Apple Music permission granted")
-            refreshNowPlaying(notify: true)
+            startMonitoring()
         } else {
             Logger.shared.warn("Music", "Apple Music permission denied (status \(status.rawValue))")
         }
@@ -36,7 +37,11 @@ final class MusicMonitor: ObservableObject {
     }
 
     func startMonitoring() {
-        guard !isMonitoring else { return }
+        guard authorizationStatus == .authorized else { return }
+        guard !isMonitoring else {
+            refreshNowPlaying(notify: true)
+            return
+        }
         isMonitoring = true
 
         if !observersRegistered {

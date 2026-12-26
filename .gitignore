@@ -1,0 +1,5 @@
+.DS_Store
+*.xcodeproj/project.xcworkspace/xcuserdata/
+Config/Secrets.xcconfig
+DerivedData/
+build/

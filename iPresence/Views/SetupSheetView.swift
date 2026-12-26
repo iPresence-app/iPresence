@@ -32,19 +32,16 @@ struct SetupSheetView: View {
                 // MARK: - Mini Guides for Extra Features
                 Section("More Features") {
                     DisclosureGroup {
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 6) {
                             Text("iPresence connects automatically every time you open the app.")
                                 .font(.subheadline)
-                            Text("Apple doesn't allow sideloaded apps to auto-start after a restart, so here's the easy hands-free trick:")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                            Text("1. Open the **Shortcuts** app → **Automation**.\n2. Tap **+** → **App** → pick **Music** → **Is Opened** → **Run Immediately**.\n3. Choose **Open App** → pick **iPresence**.")
+                            Text("After restarting your iPhone or iPad, just **open iPresence once** so it can start updating your Discord status again (iOS doesn't allow apps to auto-launch after a reboot).")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
                         .padding(.vertical, 4)
                     } label: {
-                        Label("Auto-Connect & Shortcuts", systemImage: "bolt.circle.fill")
+                        Label("Auto-Connect & Reboots", systemImage: "bolt.circle.fill")
                     }
 
                     DisclosureGroup {
@@ -77,7 +74,7 @@ struct SetupSheetView: View {
                     DisclosureGroup {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("**ListenBrainz (Recommended, Free):** Paste your User Token from `listenbrainz.org/settings/` in Settings. It can also import your Last.fm history automatically.")
-                            Text("**Libre.fm & Last.fm:** Libre.fm is always free. Existing Last.fm API keys work with Web Auth (no password needed).")
+                            Text("**Last.fm & Libre.fm:** Sign in with your free Last.fm account in one tap under **Settings → Scrobbling**. Libre.fm is also supported for free.")
                         }
                         .font(.footnote)
                         .foregroundStyle(.secondary)

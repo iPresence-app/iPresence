@@ -34,6 +34,7 @@ final class AppSettings: ObservableObject {
         static let playbackRemindersEnabled = "playbackRemindersEnabled"
         static let showTimestamps = "showTimestamps"
         static let hasSeenSetupGuide = "hasSeenSetupGuide"
+        static let hasCompletedOnboarding = "hasCompletedOnboarding"
         static let lastFMEnabled = "lastFMEnabled"
         static let lastFMUsername = "lastFMUsername"
         static let listenBrainzEnabled = "listenBrainzEnabled"
@@ -83,6 +84,10 @@ final class AppSettings: ObservableObject {
         didSet { defaults.set(hasSeenSetupGuide, forKey: Keys.hasSeenSetupGuide) }
     }
 
+    @Published var hasCompletedOnboarding: Bool {
+        didSet { defaults.set(hasCompletedOnboarding, forKey: Keys.hasCompletedOnboarding) }
+    }
+
     @Published var lastFMEnabled: Bool {
         didSet { defaults.set(lastFMEnabled, forKey: Keys.lastFMEnabled) }
     }
@@ -107,6 +112,7 @@ final class AppSettings: ObservableObject {
         self.playbackRemindersEnabled = defaults.object(forKey: Keys.playbackRemindersEnabled) as? Bool ?? true
         self.showTimestamps = defaults.object(forKey: Keys.showTimestamps) as? Bool ?? true
         self.hasSeenSetupGuide = defaults.bool(forKey: Keys.hasSeenSetupGuide)
+        self.hasCompletedOnboarding = defaults.bool(forKey: Keys.hasCompletedOnboarding)
         self.lastFMEnabled = defaults.object(forKey: Keys.lastFMEnabled) as? Bool ?? false
         self.lastFMUsername = defaults.string(forKey: Keys.lastFMUsername) ?? ""
         self.listenBrainzEnabled = defaults.object(forKey: Keys.listenBrainzEnabled) as? Bool ?? false
