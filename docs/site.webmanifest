@@ -1,0 +1,16 @@
+{
+  "name": "iPresence",
+  "short_name": "iPresence",
+  "description": "Apple Music Rich Presence for Discord on iPhone and iPad.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/ipresence-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

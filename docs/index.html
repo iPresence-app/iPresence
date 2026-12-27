@@ -3,43 +3,114 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>iPresence — Apple Music on Discord for iPhone &amp; iPad</title>
-  <meta name="description" content="Show your currently playing Apple Music song on Discord from your iPhone or iPad. Official Discord sign-in, customizable member list status, and one-tap Last.fm scrobbling." />
+  <title>iPresence — Apple Music Rich Presence for Discord on iPhone &amp; iPad</title>
+  <meta name="description" content="Show your currently playing Apple Music song on Discord from your iPhone or iPad. Official Discord sign-in, customizable artist/title display, and one-tap Last.fm scrobbling." />
+  <meta name="keywords" content="iPresence, Apple Music Discord Rich Presence iOS, Apple Music Discord iPhone, Apple Music Discord iPad, Discord RPC iOS, Last.fm scrobble Apple Music iOS, Music Presence iOS" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="iPresence" />
+  <meta name="application-name" content="iPresence" />
+  <meta name="apple-mobile-web-app-title" content="iPresence" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://ipresence-app.github.io/iPresence/" />
   <link rel="icon" type="image/png" href="assets/ipresence-logo.png" />
   <link rel="apple-touch-icon" href="assets/ipresence-logo.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preconnect" href="https://is1-ssl.mzstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://is1-ssl.mzstatic.com" />
+
+  <!-- Google Search Console verification tag goes here -->
 
   <!-- Open Graph / Discord / iMessage -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="iPresence" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://ipresence-app.github.io/iPresence/" />
-  <meta property="og:title" content="iPresence — Apple Music on Discord" />
+  <meta property="og:title" content="iPresence — Apple Music Rich Presence for Discord" />
   <meta property="og:description" content="Shows what you're listening to on Apple Music directly on Discord from iPhone and iPad. Free and open source." />
   <meta property="og:image" content="https://ipresence-app.github.io/iPresence/assets/ipresence-logo.png" />
+  <meta property="og:image:alt" content="iPresence app icon" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="iPresence — Apple Music on Discord" />
+  <meta name="twitter:title" content="iPresence — Apple Music Rich Presence for Discord" />
   <meta name="twitter:description" content="Official Discord sign-in, customizable status format, and Last.fm scrobbling for iOS &amp; iPadOS 15+." />
   <meta name="twitter:image" content="https://ipresence-app.github.io/iPresence/assets/ipresence-logo.png" />
+  <meta name="twitter:image:alt" content="iPresence app icon" />
 
-  <!-- Structured Data -->
+  <!-- Structured Data (SoftwareApplication + FAQPage + WebSite) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "iPresence",
-    "operatingSystem": "iOS 15.0+, iPadOS 15.0+",
-    "applicationCategory": "MultimediaApplication",
-    "description": "Show your currently playing Apple Music song on Discord from your iPhone or iPad using official Discord OAuth2 sign-in.",
-    "url": "https://ipresence-app.github.io/iPresence/",
-    "downloadUrl": "https://github.com/iPresence-app/iPresence/releases/latest",
-    "image": "https://ipresence-app.github.io/iPresence/assets/ipresence-logo.png",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "iPresence",
+        "url": "https://ipresence-app.github.io/iPresence/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "iPresence",
+        "operatingSystem": "iOS 15.0+, iPadOS 15.0+",
+        "applicationCategory": "MultimediaApplication",
+        "softwareVersion": "1.1.0",
+        "isAccessibleForFree": true,
+        "description": "Show your currently playing Apple Music song on Discord from your iPhone or iPad using official Discord OAuth2 sign-in.",
+        "url": "https://ipresence-app.github.io/iPresence/",
+        "downloadUrl": "https://github.com/iPresence-app/iPresence/releases/latest",
+        "codeRepository": "https://github.com/iPresence-app/iPresence",
+        "image": "https://ipresence-app.github.io/iPresence/assets/ipresence-logo.png",
+        "featureList": [
+          "Official Discord OAuth2 sign-in",
+          "Separate Header & Card Name and Member List status controls",
+          "One-tap Last.fm, ListenBrainz, and Libre.fm scrobbling",
+          "Animated Apple Music covers inside the app",
+          "Clean background status updates",
+          "In-app update notifications"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this allowed by Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. iPresence uses Discord's official OAuth2 sign-in and Social SDK. It never touches your password or personal user token."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a jailbreak?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Install the single IPA with SideStore, AltStore, Sideloadly, LiveContainer, or TrollStore."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change Artist Name back to Song Title?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open Settings → Presence Format and choose independently for both Header & Card Name and Member List Status."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I report a bug or request a feature?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open a bug report or feature request on the iPresence GitHub repository."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
