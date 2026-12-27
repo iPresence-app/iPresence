@@ -99,6 +99,8 @@
   let mode = "artist";
   let elapsed = tracks[0].start;
   let swapping = false;
+  let secondsOnTrack = 0;
+  const AUTO_SWITCH_SECONDS = 5;
 
   const cardMain = document.getElementById("card-main");
   const miniCards = document.querySelectorAll(".dc-mini");
@@ -166,7 +168,9 @@
 
     setTimeout(() => {
       trackIndex = (trackIndex + 1) % tracks.length;
-      elapsed = 0;
+      const next = tracks[trackIndex];
+      elapsed = next.start > 0 ? next.start : Math.floor(next.total * 0.28);
+      secondsOnTrack = 0;
       renderTrack();
       cardMain.classList.remove("swapping");
       miniCards.forEach((c) => c.classList.remove("swapping"));
@@ -174,11 +178,12 @@
     }, 220);
   }
 
-  // Advance elapsed time every second; move to next song when it finishes
+  // Tick every second; smoothly switch to the next song after 5 seconds or when it ends
   setInterval(() => {
     if (swapping) return;
     const t = tracks[trackIndex];
-    if (elapsed + 1 >= t.total) {
+    secondsOnTrack += 1;
+    if (elapsed + 1 >= t.total || secondsOnTrack >= AUTO_SWITCH_SECONDS) {
       goToNextTrack(false);
     } else {
       elapsed += 1;
