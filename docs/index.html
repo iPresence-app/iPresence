@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>iPresence — Apple Music Rich Presence for Discord on iOS &amp; iPadOS</title>
-  <meta name="description" content="Show your currently playing Apple Music song on Discord from your iPhone or iPad. Official Discord sign-in, Spotify-style customization, one-tap Last.fm scrobbling, and universal iOS 15+ support." />
-  <meta name="theme-color" content="#090a0f" />
+  <title>iPresence — Apple Music on Discord for iPhone &amp; iPad</title>
+  <meta name="description" content="Show your currently playing Apple Music song on Discord from your iPhone or iPad. Official Discord sign-in, customizable member list status, and one-tap Last.fm scrobbling." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://ipresence-app.github.io/iPresence/" />
   <link rel="icon" type="image/png" href="assets/ipresence-logo.png" />
   <link rel="apple-touch-icon" href="assets/ipresence-logo.png" />
@@ -13,17 +13,17 @@
   <!-- Open Graph / Discord / iMessage -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ipresence-app.github.io/iPresence/" />
-  <meta property="og:title" content="iPresence — Apple Music Rich Presence for Discord" />
-  <meta property="og:description" content="Share what you're listening to on Apple Music live on Discord from your iPhone or iPad. Safe, fast, free, and open source." />
+  <meta property="og:title" content="iPresence — Apple Music on Discord" />
+  <meta property="og:description" content="Shows what you're listening to on Apple Music directly on Discord from iPhone and iPad. Free and open source." />
   <meta property="og:image" content="https://ipresence-app.github.io/iPresence/assets/ipresence-logo.png" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="iPresence — Apple Music Rich Presence for Discord" />
-  <meta name="twitter:description" content="Official Discord sign-in, Spotify-style customization, and one-tap Last.fm scrobbling for iOS &amp; iPadOS 15+." />
+  <meta name="twitter:title" content="iPresence — Apple Music on Discord" />
+  <meta name="twitter:description" content="Official Discord sign-in, customizable status format, and Last.fm scrobbling for iOS &amp; iPadOS 15+." />
   <meta name="twitter:image" content="https://ipresence-app.github.io/iPresence/assets/ipresence-logo.png" />
 
-  <!-- Structured Data for Google -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,193 +46,227 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
-
   <header class="nav-wrap">
-    <nav class="container nav" aria-label="Primary">
+    <nav class="nav" aria-label="Primary">
       <a class="brand" href="#">
-        <img src="assets/ipresence-logo.png" alt="iPresence logo" width="32" height="32" />
+        <img src="assets/ipresence-logo.png" alt="" width="22" height="22" />
         <span>iPresence</span>
       </a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#install">Install</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://github.com/iPresence-app/iPresence" target="_blank" rel="noopener">GitHub</a>
+
+      <div class="nav-right">
+        <a class="nav-link" href="#preview">Preview</a>
+        <a class="nav-link" href="#install">Install</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="https://github.com/iPresence-app/iPresence" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Switch light/dark">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <a id="nav-download" class="btn btn-dark btn-sm" href="https://github.com/iPresence-app/iPresence/releases/latest" target="_blank" rel="noopener">Download</a>
       </div>
     </nav>
   </header>
 
   <main>
     <!-- Hero -->
-    <section class="container hero">
-      <div class="hero-copy">
-        <div class="badge" id="version-badge">iOS &amp; iPadOS 15+ · Free &amp; Open Source</div>
-        <h1>
-          <img class="inline-icon" src="assets/apple-music-icon.png" alt="Apple Music" width="34" height="34" />
-          Apple Music on
-          <img class="inline-icon" src="assets/discord-icon.webp" alt="Discord" width="34" height="34" />
-          Discord
-        </h1>
-        <p class="lead">
-          Show what you're listening to right on your Discord profile from your iPhone or iPad. Official sign-in, zero tokens, Spotify-style controls, and one-tap scrobbling.
-        </p>
+    <section class="hero wrap">
+      <div class="hero-copy fade-up">
+        <h1>Apple Music on Discord.</h1>
+        <p class="hero-lead">A small iOS &amp; iPadOS app that displays what you're listening to on Discord, using Discord's official sign-in.</p>
         <div class="hero-actions">
-          <a id="download-btn" class="btn btn-primary" href="https://github.com/iPresence-app/iPresence/releases/latest" target="_blank" rel="noopener">
-            Download IPA
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/iPresence-app/iPresence" target="_blank" rel="noopener">
-            View Source
-          </a>
+          <a id="download-btn" class="btn btn-dark" href="https://github.com/iPresence-app/iPresence/releases/latest" target="_blank" rel="noopener">Download IPA</a>
+          <a class="btn btn-ghost" href="https://github.com/iPresence-app/iPresence" target="_blank" rel="noopener">Source on GitHub</a>
         </div>
-        <p class="hero-meta" id="release-meta">Sideloadable via SideStore, AltStore, Sideloadly, LiveContainer, or TrollStore.</p>
+        <p class="meta-line" id="release-meta">iOS &amp; iPadOS 15+ &middot; Single IPA &middot; Open source</p>
       </div>
 
-      <!-- Interactive Preview -->
-      <div class="hero-preview" aria-label="Live Discord presence preview">
-        <div class="discord-card">
-          <div class="dc-header" id="preview-header">LISTENING TO THE WEEKND</div>
-          <div class="dc-body">
-            <img class="dc-art" src="assets/ipresence-logo.png" alt="Album art preview" width="84" height="84" />
-            <div class="dc-text">
-              <div class="dc-title">Blinding Lights</div>
-              <div class="dc-artist">The Weeknd — After Hours</div>
-              <div class="dc-time">
-                <span>1:24</span>
-                <div class="dc-bar"><div class="dc-bar-fill"></div></div>
-                <span>3:20</span>
+      <!-- Interactive Discord Presence Stage -->
+      <div id="preview" class="stage fade-up delay-1">
+        <div class="stage-bar">
+          <div class="segmented" role="group" aria-label="Choose how your name appears on Discord">
+            <button type="button" class="seg-btn active" data-mode="artist">Artist Name</button>
+            <button type="button" class="seg-btn" data-mode="title">Song Title</button>
+            <button type="button" class="seg-btn" data-mode="apple">Apple Music</button>
+          </div>
+          <button id="next-track" class="cycle-btn" type="button" aria-label="Next sample track">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+            <span>Next track</span>
+          </button>
+        </div>
+
+        <div class="discord-layout">
+          <!-- Primary: Profile Activity Card -->
+          <div class="dc-card" id="card-main">
+            <div class="dc-card-header">
+              <span>Listening to <strong id="preview-header">The Weeknd</strong></span>
+              <span class="dc-kicker">Profile card</span>
+            </div>
+
+            <div class="dc-card-body">
+              <div class="art-frame">
+                <div class="album-cover" id="album-art" aria-hidden="true"></div>
+                <img class="source-chip" src="assets/apple-music-icon.png" alt="Apple Music" width="20" height="20" />
+              </div>
+
+              <div class="dc-track">
+                <div class="dc-title" id="track-title">Blinding Lights</div>
+                <div class="dc-artist" id="track-artist">The Weeknd</div>
+                <div class="dc-album" id="track-album">After Hours</div>
+                <div class="dc-progress">
+                  <span id="time-elapsed">1:24</span>
+                  <div class="dc-bar"><div class="dc-bar-fill" id="progress-fill"></div></div>
+                  <span id="time-total">3:20</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary: Member List + Messages Card -->
+          <div class="dc-side">
+            <div class="dc-mini">
+              <span class="dc-mini-label">Member list</span>
+              <div class="dc-member">
+                <div class="avatar-ring">
+                  <img src="assets/avatar-ishaan.jpg" alt="" width="34" height="34" />
+                  <span class="status-dot" aria-hidden="true"></span>
+                </div>
+                <div class="dc-member-meta">
+                  <strong>n0tishaan</strong>
+                  <span class="dc-member-activity">
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    <em id="preview-member">The Weeknd</em>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dc-mini">
+              <span class="dc-mini-label">Messages card</span>
+              <div class="dc-active">
+                <div class="dc-active-art sync-art" aria-hidden="true"></div>
+                <div class="dc-active-meta">
+                  <div class="dc-active-user">
+                    <img src="assets/avatar-ishaan.jpg" alt="" width="16" height="16" />
+                    <strong>n0tishaan</strong>
+                  </div>
+                  <span id="preview-dm">The Weeknd</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="member-pill-wrap">
-          <span class="member-label">MEMBER LIST</span>
-          <span class="member-pill">
-            <span class="note-dot" aria-hidden="true">♪</span>
-            <span id="preview-member">The Weeknd</span>
-          </span>
-        </div>
-        <div class="preview-switch" role="group" aria-label="Preview status mode">
-          <button type="button" class="chip active" data-mode="artist">Artist Name</button>
-          <button type="button" class="chip" data-mode="title">Song Title</button>
-          <button type="button" class="chip" data-mode="apple">Apple Music</button>
-        </div>
       </div>
     </section>
 
-    <!-- Features -->
-    <section id="features" class="container section">
-      <div class="section-head">
-        <h2>Everything you need, nothing you don't</h2>
-        <p>Designed to feel native on iOS and iPadOS while keeping your account safe.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-icon">🔒</div>
-          <h3>Official Discord Sign-In</h3>
-          <p>Uses Discord's official OAuth2 Social SDK with your credentials stored privately in iOS Keychain — zero user tokens required.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">🎛️</div>
-          <h3>Spotify-Style Controls</h3>
-          <p>Customize both your <strong>Header &amp; Card Name</strong> and your compact <strong>Member List Status</strong> (defaults to Artist Name).</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">📈</div>
-          <h3>One-Tap Scrobbling</h3>
-          <p>Sign in with your free <strong>Last.fm</strong> account in one tap, or connect <strong>ListenBrainz</strong> and <strong>Libre.fm</strong> anytime.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">✨</div>
-          <h3>Animated Covers In-App</h3>
-          <p>Loops Apple Music motion album covers right inside iPresence while sending crisp high-res static artwork to Discord.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">🎧</div>
-          <h3>Crackle-Free Keep-Alive</h3>
-          <p>Lightweight silent audio loop matched to your device's sample rate so updates stay live in the background without audio glitches.</p>
-        </article>
-        <article class="card">
-          <div class="card-icon">🚀</div>
-          <h3>Auto Update Alerts</h3>
-          <p>Built-in GitHub release checker notifies you when a new version is out and links straight to the latest download.</p>
-        </article>
-      </div>
+    <!-- Plain editorial spec list (no icon-box grid) -->
+    <section class="section wrap reveal">
+      <h2 class="section-title">What it does</h2>
+      <dl class="spec-list">
+        <div class="spec-row">
+          <dt>Official Discord sign-in</dt>
+          <dd>Uses Discord's OAuth2 Social SDK and keeps your session in the iOS Keychain. No user token or password needed.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Separate status controls</dt>
+          <dd>Pick Artist Name, Song Title, Apple Music, or custom text for your header/card and your member list line independently.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Scrobbling</dt>
+          <dd>Sign in to Last.fm with one tap, or connect ListenBrainz and Libre.fm with offline queueing when you lose signal.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Artwork</dt>
+          <dd>Loops Apple Music's animated covers inside iPresence while sending static high-resolution artwork to Discord.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Background keep-alive</dt>
+          <dd>Runs a quiet stereo audio loop matched to your device sample rate so playback stays clean with no crackling.</dd>
+        </div>
+        <div class="spec-row">
+          <dt>Update alerts</dt>
+          <dd>Checks GitHub Releases in the background and links straight to the latest IPA when a new build is out.</dd>
+        </div>
+      </dl>
     </section>
 
     <!-- Install Guide -->
-    <section id="install" class="container section">
-      <div class="section-head">
-        <h2>Install in under a minute</h2>
-        <p>One universal <code>.ipa</code> file for iPhone and iPad (iOS 15+ / iPadOS 15+).</p>
+    <section id="install" class="section wrap reveal">
+      <div class="section-head-row">
+        <h2 class="section-title">Install</h2>
+        <div class="tabs" role="tablist" aria-label="Install method">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="sidestore">SideStore / AltStore</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="sideloadly">Sideloadly</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="trollstore">TrollStore / LiveContainer</button>
+        </div>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Sideloading methods">
-        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="sidestore">SideStore / AltStore</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="sideloadly">Sideloadly</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="trollstore">TrollStore / LiveContainer</button>
-      </div>
-
-      <div class="tab-panel" id="tab-content">
+      <div class="install-body" id="tab-content">
         <ol class="steps">
-          <li>Download the latest <code>iPresence.ipa</code> from <a href="https://github.com/iPresence-app/iPresence/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>.</li>
-          <li>Open <strong>SideStore</strong> or <strong>AltStore</strong>, go to <strong>My Apps</strong>, and tap <strong>+</strong>.</li>
-          <li>Select <code>iPresence.ipa</code> and wait for it to install.</li>
-          <li>Open <strong>iPresence</strong> and follow the guided onboarding (Apple Music → Discord → optional scrobbling).</li>
+          <li>Download <code>iPresence.ipa</code> from <a href="https://github.com/iPresence-app/iPresence/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>.</li>
+          <li>Open SideStore or AltStore, go to My Apps, and tap <strong>+</strong>.</li>
+          <li>Choose <code>iPresence.ipa</code> to install it.</li>
+          <li>Open iPresence and walk through the setup screens (Apple Music, Discord, optional scrobbling).</li>
         </ol>
       </div>
-      <p class="tip"><strong>Reboot tip:</strong> After restarting your iPhone or iPad, open iPresence once to resume automatic background updates.</p>
+      <p class="small-note">After restarting your iPhone or iPad, open iPresence once to resume updates.</p>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="container section">
-      <div class="section-head">
-        <h2>Frequently Asked Questions</h2>
-      </div>
+    <section id="faq" class="section wrap reveal">
+      <h2 class="section-title">FAQ</h2>
       <div class="faq-list">
         <details>
-          <summary>Is iPresence safe and allowed by Discord?</summary>
-          <p>Yes. iPresence uses Discord's official OAuth2 sign-in and Social SDK — it never asks for your password or personal user token.</p>
+          <summary>Is this allowed by Discord?</summary>
+          <p>Yes. iPresence uses Discord's official OAuth2 sign-in and Social SDK. It never touches your password or personal user token.</p>
         </details>
         <details>
-          <summary>Do I need a jailbreak or a Mac?</summary>
-          <p>No jailbreak needed. You can sideload the single <code>.ipa</code> using SideStore, AltStore, Sideloadly, LiveContainer, or TrollStore.</p>
+          <summary>Do I need a jailbreak?</summary>
+          <p>No. Install the single IPA with SideStore, AltStore, Sideloadly, LiveContainer, or TrollStore.</p>
         </details>
         <details>
-          <summary>Why do animated covers only play inside iPresence?</summary>
-          <p>Discord Rich Presence doesn't play Apple Music's HLS video streams (<code>.m3u8</code>) directly. Keeping iPresence standalone avoids needing a paid external video-to-GIF server, so Discord shows crisp static artwork while motion covers play in-app.</p>
+          <summary>Why don't animated covers move on Discord?</summary>
+          <p>Discord Rich Presence can't play Apple Music's HLS video streams (<code>.m3u8</code>) directly. Showing them as GIFs would require a separate server, so iPresence stays standalone and sends static artwork to Discord while looping motion covers in-app.</p>
         </details>
         <details>
-          <summary>Does iPresence show Artist Name or Song Title in the member list?</summary>
-          <p>By default it shows the <strong>Artist Name</strong> (Spotify-style) on both the member list and the Messages card. You can change either one independently in <strong>Settings → Presence Format</strong>.</p>
+          <summary>Can I change Artist Name back to Song Title?</summary>
+          <p>Yes. Open <strong>Settings &rarr; Presence Format</strong> and choose independently for both <strong>Header &amp; Card Name</strong> and <strong>Member List Status</strong>.</p>
         </details>
         <details>
-          <summary>Where do I report a bug or request a feature?</summary>
-          <p>Use our GitHub Issue Forms for <a href="https://github.com/iPresence-app/iPresence/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Bug Reports</a> or <a href="https://github.com/iPresence-app/iPresence/issues/new?template=feature_request.yml" target="_blank" rel="noopener">Feature Requests</a>.</p>
+          <summary>How do I report a bug or request a feature?</summary>
+          <p>Open a <a href="https://github.com/iPresence-app/iPresence/issues/new?template=bug_report.yml" target="_blank" rel="noopener">bug report</a> or <a href="https://github.com/iPresence-app/iPresence/issues/new?template=feature_request.yml" target="_blank" rel="noopener">feature request</a> on GitHub.</p>
         </details>
       </div>
     </section>
   </main>
 
-  <footer class="container footer">
+  <footer class="footer wrap">
     <div class="made-by">
-      <span class="made-by-label">Made by</span>
+      <span>Made by</span>
       <div class="avatars">
-        <a href="https://github.com/n0tishaan" target="_blank" rel="noopener" aria-label="n0tishaan on GitHub">
-          <img src="assets/avatar-ishaan.jpg" alt="n0tishaan" width="42" height="42" />
+        <a href="https://github.com/n0tishaan" target="_blank" rel="noopener" aria-label="n0tishaan on GitHub" title="n0tishaan">
+          <img src="assets/avatar-ishaan.jpg" alt="n0tishaan" width="34" height="34" />
         </a>
-        <a href="https://github.com/CivilBreak63501" target="_blank" rel="noopener" aria-label="CivilBreak63501 on GitHub">
-          <img src="assets/avatar-civilbreak.jpg" alt="CivilBreak63501" width="42" height="42" />
+        <a href="https://github.com/CivilBreak63501" target="_blank" rel="noopener" aria-label="CivilBreak63501 on GitHub" title="CivilBreak63501">
+          <img src="assets/avatar-civilbreak.jpg" alt="CivilBreak63501" width="34" height="34" />
         </a>
       </div>
     </div>
     <div class="footer-links">
       <a href="https://github.com/iPresence-app/iPresence/releases/latest" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/iPresence-app/iPresence/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a Bug</a>
-      <a href="https://github.com/iPresence-app/iPresence/issues/new?template=feature_request.yml" target="_blank" rel="noopener">Request a Feature</a>
+      <a href="https://github.com/iPresence-app/iPresence/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Bug report</a>
+      <a href="https://github.com/iPresence-app/iPresence/issues/new?template=feature_request.yml" target="_blank" rel="noopener">Feature request</a>
       <a href="https://github.com/iPresence-app/iPresence" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="footer-note">Discord contacts: <code>@naashiishaan</code> · <code>@civilbreak63501</code></p>
+    <p class="footer-handles">Discord &middot; <code>@naashiishaan</code> &middot; <code>@civilbreak63501</code></p>
   </footer>
 
   <script src="script.js" defer></script>
