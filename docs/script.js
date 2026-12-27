@@ -21,50 +21,90 @@
     }
   });
 
-  // Graphic album-sleeve SVGs (no generic gradient + music note placeholder)
+  // 8 popular tracks with verified Apple Music/iTunes 600x600 artwork
   const tracks = [
     {
       title: "Blinding Lights",
       artist: "The Weeknd",
-      album: "After Hours",
+      album: "After Hours (Deluxe)",
       total: 200,
-      elapsed: 84,
-      art: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#141114"/><circle cx="60" cy="54" r="34" fill="#9f1d28"/><rect y="84" width="120" height="36" fill="#1c0d10"/><circle cx="60" cy="54" r="14" fill="#141114"/></svg>`
+      start: 84,
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/03/e1/67/03e167d6-ee05-eb32-55e9-c5040f55a8bf/20UMGIM21166.rgb.jpg/600x600bb.jpg"
     },
     {
-      title: "Nights",
-      artist: "Frank Ocean",
-      album: "Blonde",
-      total: 307,
-      elapsed: 146,
-      art: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#f2f3f0"/><rect x="18" y="18" width="84" height="84" fill="#1a1d1f"/><circle cx="60" cy="60" r="24" fill="#7cb587"/><rect x="58" y="18" width="4" height="84" fill="#f2f3f0"/></svg>`
-    },
-    {
-      title: "Still Rollin",
-      artist: "Shubh",
-      album: "Still Rollin",
+      title: "Espresso",
+      artist: "Sabrina Carpenter",
+      album: "Short n' Sweet",
       total: 175,
-      elapsed: 52,
-      art: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#1e242b"/><path d="M0 78 L120 42 L120 120 L0 120 Z" fill="#2f3944"/><circle cx="34" cy="36" r="11" fill="#d9dfe6"/></svg>`
+      start: 0,
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a1/1c/ca/a11ccab6-7d4c-e041-d028-998bcebeb709/24UMGIM61704.rgb.jpg/600x600bb.jpg"
     },
     {
-      title: "RATHER LIE",
-      artist: "Playboi Carti",
-      album: "MUSIC",
-      total: 209,
-      elapsed: 112,
-      art: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#f6f6f6"/><rect x="16" y="48" width="88" height="24" fill="#111111"/><text x="60" y="65" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="14" letter-spacing="2" fill="#ffffff">MUSIC</text></svg>`
+      title: "BIRDS OF A FEATHER",
+      artist: "Billie Eilish",
+      album: "HIT ME HARD AND SOFT",
+      total: 210,
+      start: 0,
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      title: "Levitating",
+      artist: "Dua Lipa",
+      album: "Future Nostalgia",
+      total: 204,
+      start: 0,
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6c/11/d6/6c11d681-aa3a-d59e-4c2e-f77e181026ab/190295092665.jpg/600x600bb.jpg"
+    },
+    {
+      title: "As It Was",
+      artist: "Harry Styles",
+      album: "Harry's House",
+      total: 167,
+      start: 0,
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2a/19/fb/2a19fb85-2f70-9e44-f2a9-82abe679b88e/886449990061.jpg/600x600bb.jpg"
+    },
+    {
+      title: "Starboy (feat. Daft Punk)",
+      artist: "The Weeknd",
+      album: "Starboy",
+      total: 230,
+      start: 0,
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b5/92/bb/b592bb72-52e3-e756-9b26-9f56d08f47ab/16UMGIM67864.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      title: "Good Luck, Babe!",
+      artist: "Chappell Roan",
+      album: "Good Luck, Babe! - Single",
+      total: 218,
+      start: 0,
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/29/a7/c4/29a7c478-351d-25eb-a116-3e68118cdab8/24UMGIM31246.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      title: "Sunflower",
+      artist: "Post Malone & Swae Lee",
+      album: "Spider-Man: Into the Spider-Verse",
+      total: 158,
+      start: 0,
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4b/30/2c/4b302cb6-7a14-5464-4e97-0577e9d0be49/18UMGIM82277.rgb.jpg/600x600bb.jpg"
     }
   ];
 
+  // Preload all album artworks so transitions feel instant
+  tracks.forEach((t) => {
+    const img = new Image();
+    img.src = t.artwork;
+  });
+
   let trackIndex = 0;
   let mode = "artist";
-  let elapsed = tracks[0].elapsed;
+  let elapsed = tracks[0].start;
+  let swapping = false;
 
   const cardMain = document.getElementById("card-main");
+  const miniCards = document.querySelectorAll(".dc-mini");
   const nextTrackBtn = document.getElementById("next-track");
   const albumArt = document.getElementById("album-art");
-  const syncArts = document.querySelectorAll(".sync-art");
+  const dmArt = document.getElementById("dm-art");
   const trackTitle = document.getElementById("track-title");
   const trackArtist = document.getElementById("track-artist");
   const trackAlbum = document.getElementById("track-album");
@@ -78,7 +118,9 @@
 
   function fmt(sec) {
     const s = Math.max(0, Math.floor(sec));
-    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
   }
 
   function displayLabel(track) {
@@ -98,8 +140,10 @@
   function renderTrack() {
     const t = tracks[trackIndex];
     const label = displayLabel(t);
-    albumArt.innerHTML = t.art;
-    syncArts.forEach((el) => { el.innerHTML = t.art; });
+    albumArt.src = t.artwork;
+    albumArt.alt = `${t.album} cover art`;
+    dmArt.src = t.artwork;
+    dmArt.alt = `${t.album} cover art`;
     trackTitle.textContent = t.title;
     trackArtist.textContent = t.artist;
     trackAlbum.textContent = t.album;
@@ -109,24 +153,40 @@
     renderProgress();
   }
 
-  setInterval(() => {
-    const t = tracks[trackIndex];
-    elapsed = elapsed + 1 >= t.total ? 0 : elapsed + 1;
-    renderProgress();
-  }, 1000);
-
-  nextTrackBtn.addEventListener("click", () => {
-    nextTrackBtn.classList.remove("spinning");
-    void nextTrackBtn.offsetWidth;
-    nextTrackBtn.classList.add("spinning");
+  function goToNextTrack(spinIcon) {
+    if (swapping) return;
+    swapping = true;
+    if (spinIcon) {
+      nextTrackBtn.classList.remove("spinning");
+      void nextTrackBtn.offsetWidth;
+      nextTrackBtn.classList.add("spinning");
+    }
     cardMain.classList.add("swapping");
+    miniCards.forEach((c) => c.classList.add("swapping"));
+
     setTimeout(() => {
       trackIndex = (trackIndex + 1) % tracks.length;
-      elapsed = tracks[trackIndex].elapsed;
+      elapsed = 0;
       renderTrack();
       cardMain.classList.remove("swapping");
-    }, 160);
-  });
+      miniCards.forEach((c) => c.classList.remove("swapping"));
+      swapping = false;
+    }, 220);
+  }
+
+  // Advance elapsed time every second; move to next song when it finishes
+  setInterval(() => {
+    if (swapping) return;
+    const t = tracks[trackIndex];
+    if (elapsed + 1 >= t.total) {
+      goToNextTrack(false);
+    } else {
+      elapsed += 1;
+      renderProgress();
+    }
+  }, 1000);
+
+  nextTrackBtn.addEventListener("click", () => goToNextTrack(true));
 
   segButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -139,21 +199,37 @@
 
   renderTrack();
 
-  // Gentle scroll reveals
+  // Staggered scroll reveal animations
+  const revealEls = document.querySelectorAll(".reveal");
   const observer = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
+      entries.forEach((entry, idx) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
+          const el = entry.target;
+          if (el.classList.contains("feat-row")) {
+            el.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
+          }
+          el.classList.add("visible");
+          observer.unobserve(el);
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  revealEls.forEach((el) => observer.observe(el));
 
-  // Install tabs
+  // Smooth FAQ accordion
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    trigger.addEventListener("click", () => {
+      const isOpen = item.classList.contains("open");
+      item.classList.toggle("open", !isOpen);
+      trigger.setAttribute("aria-expanded", String(!isOpen));
+    });
+  });
+
+  // Install tabs with smooth swap
   const tabs = document.querySelectorAll(".tab");
   const tabContent = document.getElementById("tab-content");
   const installSteps = {
@@ -187,7 +263,11 @@
       });
       tab.classList.add("active");
       tab.setAttribute("aria-selected", "true");
-      tabContent.innerHTML = `<ol class="steps">${steps.map((s) => `<li>${s}</li>`).join("")}</ol>`;
+      tabContent.classList.add("swapping");
+      setTimeout(() => {
+        tabContent.innerHTML = `<ol class="steps">${steps.map((s) => `<li>${s}</li>`).join("")}</ol>`;
+        tabContent.classList.remove("swapping");
+      }, 150);
     });
   });
 
