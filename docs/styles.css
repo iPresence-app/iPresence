@@ -11,15 +11,16 @@
   --btn-fg: #ffffff;
   --online: #23a55a;
 
-  /* Authentic Discord dark surfaces for the live preview */
-  --dc-bg: #202024;
-  --dc-surface: #2a2b30;
-  --dc-border: rgba(255, 255, 255, 0.06);
-  --dc-text: #f2f3f5;
-  --dc-muted: #b5bac1;
-  --dc-subtle: #949ba4;
-  --dc-track: rgba(255, 255, 255, 0.16);
-  --dc-fill: #ffffff;
+  /* Clean light preview cards matching the page theme */
+  --dc-bg: #ffffff;
+  --dc-surface: #f4f4f6;
+  --dc-border: #e5e5ea;
+  --dc-text: #121214;
+  --dc-muted: #52525b;
+  --dc-subtle: #83838e;
+  --dc-track: #e1e2e8;
+  --dc-fill: #121214;
+  --dc-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
 [data-theme="dark"] {
@@ -34,6 +35,16 @@
   --btn-bg: #f1f2f5;
   --btn-fg: #0e0f12;
   --online: #3ba55c;
+
+  --dc-bg: #202024;
+  --dc-surface: #2a2b30;
+  --dc-border: rgba(255, 255, 255, 0.06);
+  --dc-text: #f2f3f5;
+  --dc-muted: #b5bac1;
+  --dc-subtle: #949ba4;
+  --dc-track: rgba(255, 255, 255, 0.16);
+  --dc-fill: #ffffff;
+  --dc-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 * {
@@ -309,22 +320,23 @@ body {
   align-items: stretch;
 }
 
-/* Authentic Discord dark cards */
+/* Preview cards */
 .dc-card,
 .dc-mini {
   background: var(--dc-bg);
   border: 1px solid var(--dc-border);
   border-radius: 12px;
   color: var(--dc-text);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--dc-shadow);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .dc-card {
-  padding: 1.2rem 1.35rem 1.3rem;
+  padding: 1.25rem 1.35rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  justify-content: center;
+  gap: 0.9rem;
 }
 
 .dc-card.swapping .dc-card-body,
@@ -350,7 +362,6 @@ body {
   font-size: 0.94rem;
   font-weight: 500;
   color: var(--dc-text);
-  margin-bottom: 1.05rem;
 }
 
 .dc-card-header span:first-child {
@@ -378,13 +389,13 @@ body {
 }
 
 .art-frame {
-  width: 108px;
-  height: 108px;
+  width: 112px;
+  height: 112px;
   flex-shrink: 0;
   border-radius: 10px;
   overflow: hidden;
-  background: #2f3136;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  background: var(--subtle);
+  border: 1px solid var(--dc-border);
 }
 
 .album-cover {
@@ -407,7 +418,7 @@ body {
 .dc-title {
   font-size: 1.18rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--dc-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -524,7 +535,7 @@ body {
   display: block;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--dc-text);
   line-height: 1.25;
 }
 
@@ -577,7 +588,7 @@ body {
   align-items: center;
   gap: 0.38rem;
   font-size: 0.84rem;
-  color: #ffffff;
+  color: var(--dc-text);
 }
 
 .dc-active-user img {
