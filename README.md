@@ -55,7 +55,7 @@ iPresence shows what you're listening to on Apple Music right on your Discord pr
 3. Open iPresence and follow the onboarding setup.
 5. Play a song in **Apple Music** — your Discord status updates automatically!
 
-> Apple doesn't allow for sideloaded apps to startup after a reboot. Just make sure to open iPrescene after every reboot and you should be good. Check Setup Guide & Tips in the app for notifications, background keep-alive, and free scrobbling.
+> Apple doesn't allow for sideloaded apps to startup after a reboot. Just make sure to open iPresence after every reboot and you should be good. Check Setup Guide & Tips in the app for notifications, background keep-alive, and free scrobbling.
 
 ---
 
