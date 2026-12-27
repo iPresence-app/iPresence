@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ipresence-app.github.io/iPresence/sitemap.xml
