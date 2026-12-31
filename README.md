@@ -29,10 +29,8 @@ iPresence shows what you're listening to on Apple Music right on your Discord pr
 - **Works on iPhone & iPad** — Supports iOS 15+ and iPadOS 15+, including landscape and Split View on iPad.
 - **Works in the Background** — Keeps your status updated even when your phone is locked, without interrupting your music.
 - **Auto-Connect & Reminders** — Connects automatically when opened, and can remind you if music is playing while you aren't connected yet.
-- **Optional Scrobbling** — Track your listening history with free ListenBrainz** and Libre.fm support (plus Last.fm).
+- **Optional Scrobbling** — Scrobble with Last.fm, ListenBrainz** and Libre.fm.
 - **Customizable Look** — Choose how your song title, artist, progress bar, and pause status appear, with a live preview card right in the app.
-
-> **Heads up:** Discord shows a small game controller icon next to apps like iPresence. Your status still shows as Listening, and Discord doesn't allow changing that icon. You will also see this when linking your Discord in iPrescene
 
 ---
 
